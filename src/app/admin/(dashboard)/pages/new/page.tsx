@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import PageForm from "../../../_components/PageForm";
 import SaveBanner from "../../../_components/SaveBanner";
 

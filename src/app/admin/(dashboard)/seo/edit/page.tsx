@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getSeoOverride } from "@/lib/seo";
 import { getAllRoutes } from "@/lib/routes";
 import { SITE_URL } from "@/lib/structuredData";

@@ -166,10 +166,12 @@ function GalleryCard({
  * srcSet at Next's allowed widths instead: Cloudinary resizes Cloudinary
  * images, Vercel's optimizer resizes the rest.
  */
-const SLIDER_WIDTHS = [640, 828, 1200, 1920];
+// Must be widths listed in next.config.ts images.deviceSizes/imageSizes:
+// Vercel's optimizer refuses any other `w` with a 400.
+export const SLIDER_WIDTHS = [640, 828, 1080, 1440];
 function sliderImage(src: string) {
   return {
-    src: imageLoader({ src, width: 1200 }),
+    src: imageLoader({ src, width: 1080 }),
     srcSet: SLIDER_WIDTHS.map((w) => `${imageLoader({ src, width: w })} ${w}w`).join(", "),
     sizes: "(min-width: 1024px) 50vw, 100vw",
     loading: "lazy" as const,

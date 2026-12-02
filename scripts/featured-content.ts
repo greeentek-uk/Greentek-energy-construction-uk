@@ -55,6 +55,7 @@ export const FEATURED_SERVICES: FeaturedServicesContent = {
 
 export const ACCREDITATION_LOGOS: AccreditationsContent["logos"] = [
   { name: "MCS Certified", image: "/images/accreditations/image-808x1024.png", imageAlt: "MCS Certified", url: "https://mcscertified.com" },
+  { name: "SMAS Worksafe", image: "/images/accreditations/smas-worksafe.png", imageAlt: "SMAS Worksafe accredited", url: "https://www.smasltd.com" },
   { name: "Gas Safe Register", image: "/images/accreditations/gas-safe.png", imageAlt: "Gas Safe Register", url: "https://www.gassaferegister.co.uk" },
   { name: "HIES", image: "/images/accreditations/hies.png", imageAlt: "HIES accredited", url: "https://hies.org.uk" },
   { name: "Amtivo", image: "/images/accreditations/amtivo-logo-new.png", imageAlt: "Amtivo certified", url: "https://amtivo.com" },

@@ -9,6 +9,7 @@ import { getPublicBlogPosts } from "@/lib/cms";
 import { withSeoOverride } from "@/lib/seo";
 import { getBlogCategories, postsInCategory } from "@/lib/blogCategories";
 import BlogListing from "../../BlogListing";
+import { toCardPost } from "../../BlogCard";
 import BlogHero from "../../BlogHero";
 
 interface Props {
@@ -57,7 +58,7 @@ export default async function BlogCategoryPage({ params }: Props) {
         />
 
         <BlogListing
-          posts={postsInCategory(posts, category.slug)}
+          posts={postsInCategory(posts, category.slug).map(toCardPost)}
           categories={categories}
           totalPosts={posts.length}
           activeSlug={category.slug}

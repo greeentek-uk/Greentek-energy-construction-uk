@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { notFound } from "next/navigation";
 import { getCurrentBlogPosts } from "@/lib/cms";
 import BlogForm from "../../../_components/BlogForm";

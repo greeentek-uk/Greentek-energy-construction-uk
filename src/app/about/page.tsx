@@ -30,7 +30,7 @@ export default async function AboutPage() {
       <PageSchema path="/about" />
       <Header />
       <AboutPageClient
-        siteConfig={siteConfig}
+        stats={siteConfig.stats}
         content={content}
         whyUsSlot={<WhyUs />}
         aboutUsSlot={<AboutUs />}

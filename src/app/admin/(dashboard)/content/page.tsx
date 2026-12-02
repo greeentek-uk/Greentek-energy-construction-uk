@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getCurrentSiteConfig, getCurrentBlogPosts } from "@/lib/cms";
 import { listBlocksWithDirty } from "@/lib/db/pageContent";
 import { getPages } from "@/lib/db/pages";

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BlogListing from "./BlogListing";
+import { toCardPost } from "./BlogCard";
 import BlogHero from "./BlogHero";
 import CtaSection from "@/components/sections/CtaSection";
 import { getBlogCategories } from "@/lib/blogCategories";
@@ -51,7 +52,7 @@ export default async function BlogPage() {
         />
 
         <BlogListing
-          posts={posts}
+          posts={posts.map(toCardPost)}
           categories={getBlogCategories(posts)}
           totalPosts={posts.length}
           title="Latest articles"

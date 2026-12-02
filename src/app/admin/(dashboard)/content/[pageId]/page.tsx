@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { notFound } from "next/navigation";
 import { listBlocksWithDirty } from "@/lib/db/pageContent";
 import { getContentPage, pagesShowingBlock } from "@/data/adminPages";

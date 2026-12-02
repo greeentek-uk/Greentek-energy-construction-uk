@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import ServiceForm from "../../../_components/ServiceForm";
 import SaveBanner from "../../../_components/SaveBanner";
 import { getCurrentSiteConfig } from "@/lib/cms";

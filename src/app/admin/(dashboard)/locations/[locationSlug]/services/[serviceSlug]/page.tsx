@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { notFound } from "next/navigation";
 import { getCurrentSiteConfig, getPageContent } from "@/lib/cms";
 import { reviewPool } from "@/data/pageSections";

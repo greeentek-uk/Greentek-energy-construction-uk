@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import type { BlogPost } from "@/data/blogs";
 import { saveBlogPostAction } from "../_actions/blog";
 import ImageUploadField from "./ImageUploadField";

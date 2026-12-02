@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getAllRoutes } from "@/lib/routes";
 import { getCurrentSeoOverrides } from "@/lib/cms";
 import { getAllFocusKeywords } from "@/lib/db/focusKeywords";

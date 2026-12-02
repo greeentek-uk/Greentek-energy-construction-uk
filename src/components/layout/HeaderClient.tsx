@@ -7,7 +7,15 @@ import type { SiteConfig } from "@/data/site";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-export default function HeaderClient({ siteConfig }: { siteConfig: SiteConfig }) {
+/** The slice of SiteConfig the menus use; Header builds it (see why there). */
+export interface HeaderNav {
+  navLinks: SiteConfig["navLinks"];
+  services: Pick<SiteConfig["services"][number], "slug" | "title">[];
+  projects: Pick<SiteConfig["projects"][number], "slug" | "title">[];
+  locations: Pick<SiteConfig["locations"][number], "slug" | "name">[];
+}
+
+export default function HeaderClient({ siteConfig }: { siteConfig: HeaderNav }) {
   const pathname = usePathname();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);

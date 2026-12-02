@@ -5,7 +5,7 @@ import type { SiteConfig } from "@/data/site";
 import type { AboutPageContent } from "@/data/pageContent";
 
 export default function AboutPageClient({
-  siteConfig,
+  stats,
   content,
   whyUsSlot,
   aboutUsSlot,
@@ -13,7 +13,8 @@ export default function AboutPageClient({
   brandsSlot,
   processSlot,
 }: {
-  siteConfig: SiteConfig;
+  /** Just the stats: a client component's props all go into the page's HTML. */
+  stats: SiteConfig["stats"];
   content: AboutPageContent;
   whyUsSlot: ReactNode;
   aboutUsSlot: ReactNode;
@@ -53,7 +54,7 @@ export default function AboutPageClient({
               </div>
             </div>
             <div className="grid grid-cols-2 gap-6">
-              {siteConfig.stats.map((stat) => (
+              {stats.map((stat) => (
                 <div
                   key={stat.label}
                   className="bg-[#101314] p-8 rounded-2xl border border-[#c5eb02] "

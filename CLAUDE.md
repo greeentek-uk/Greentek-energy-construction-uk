@@ -442,8 +442,20 @@ OpenWidget chat. WhatsApp/phone floating actions.
 viewport link prefetches. Fixed: the slider takes a resized `srcSet` from the image loader;
 `images.minimumCacheTTL` 30 days and a week's `Cache-Control` on `/images` + `/animations`
 (`next.config.ts`); public-site links use `@/components/ui/Link`, which prefetches on
-hover/focus/touch instead of on scroll. Keep new public links on that import. Admin keeps
-`next/link`.
+hover/focus/touch instead of on scroll. Keep new public links on that import.
+
+**Vercel Hobby limits (2026-12-02, `docs/vercel-usage.md`):** Active CPU 88%, Fast Origin
+Transfer 81%, ISR Reads 70%. ISR is billed per 8 KB, so page size multiplies it. Causes and fixes:
+the panel's `next/link` viewport-prefetched every sidebar page (each an uncached render) on every
+admin page load, ~240 of 262 admin renders in a sampled hour. The panel now uses
+`_components/AdminLink` (prefetch off); a lint rule bans `next/link` under `src/app/admin`, and
+`@/components/ui/Link` everywhere else. **Never pass a whole DB record to a client component**:
+its props are serialised into every page. `Header` passed all of `siteConfig` (148 KB per page),
+`BlogListing` every post body (850 KB); they now get `HeaderNav` / `toCardPost`. The proxy
+matcher skips prefetches, `/api`, robots/sitemap/llms; `/admin` has its own matcher with no
+exceptions (a faked prefetch header must not skip the login). `images.deviceSizes` is
+640/750/828/1080/1440/1920. A hand-built srcSet must use those widths (Vercel 400s others;
+`tests/unit/imageWidths.test.ts`).
 
 ## Conventions
 

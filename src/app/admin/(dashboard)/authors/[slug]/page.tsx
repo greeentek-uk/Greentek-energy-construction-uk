@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { notFound } from "next/navigation";
 import { getAuthorBySlug } from "@/lib/db/authors";
 import { getBlogPosts } from "@/lib/db/blogPosts";

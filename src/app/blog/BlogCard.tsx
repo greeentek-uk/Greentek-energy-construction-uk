@@ -7,7 +7,23 @@ import { categoryPath } from "@/lib/blogCategories";
  * One post card — the blog listing, category pages and the "Related articles"
  * row at the end of a post all use this, so they can't drift apart.
  */
-export default function BlogCard({ post, sizes }: { post: BlogPost; sizes: string }) {
+/** What a card shows, plus `id` and `keywords` for the listing's key and search. */
+export type BlogCardPost = Pick<
+  BlogPost,
+  "id" | "slug" | "title" | "excerpt" | "category" | "keywords" | "date" | "coverImage" | "coverImageAlt"
+>;
+
+/**
+ * Cuts a post down to its card. BlogListing is a client component, so its
+ * props are serialised into the page: handing it whole posts put every
+ * article's body into /blog's HTML (850 KB of 1.35 MB, 2026-12-02).
+ */
+export function toCardPost(post: BlogPost): BlogCardPost {
+  const { id, slug, title, excerpt, category, keywords, date, coverImage, coverImageAlt } = post;
+  return { id, slug, title, excerpt, category, keywords, date, coverImage, coverImageAlt };
+}
+
+export default function BlogCard({ post, sizes }: { post: BlogCardPost; sizes: string }) {
   return (
     <article className="group rounded-xl overflow-hidden border border-white/10 bg-[#101314] transition-all duration-300 hover:border-[#c5eb02] hover:-translate-y-1 h-full flex flex-col">
       <Link href={`/blog/${post.slug}`} className="relative block aspect-[4/5] shrink-0 overflow-hidden bg-black" tabIndex={-1} aria-hidden="true">

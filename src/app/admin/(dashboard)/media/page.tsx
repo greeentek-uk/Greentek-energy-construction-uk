@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { listMedia } from "@/lib/cloudinary";
 import { collectImageUsage } from "@/lib/mediaUsage";
 import { deleteMediaAction } from "../../_actions/media";

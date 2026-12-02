@@ -2,9 +2,8 @@
 
 import Link from "@/components/ui/Link";
 import { useMemo, useState } from "react";
-import type { BlogPost } from "@/data/blogs";
 import { categoryPath, type BlogCategory } from "@/lib/blogCategories";
-import BlogCard from "./BlogCard";
+import BlogCard, { type BlogCardPost } from "./BlogCard";
 
 /**
  * The blog listing, shared by /blog and each /blog/category/[slug] page:
@@ -22,7 +21,7 @@ export default function BlogListing({
   title,
 }: {
   /** The posts this page lists — every post, or one category's. */
-  posts: BlogPost[];
+  posts: BlogCardPost[];
   categories: BlogCategory[];
   /** For the "All articles" count, which is the same on every page. */
   totalPosts: number;

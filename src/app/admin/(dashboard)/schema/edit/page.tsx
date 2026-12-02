@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getSchemaOverride, GLOBAL_SCHEMA_PATH } from "@/lib/db/schemaOverrides";
 import { deleteSchemaOverrideAction } from "../../../_actions/schema";
 import SaveBanner from "../../../_components/SaveBanner";

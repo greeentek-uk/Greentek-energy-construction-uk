@@ -6,10 +6,31 @@ import { buildCsp } from "@/lib/csp";
 
 // Proxy always runs on the Node.js runtime, so Node's crypto module and the
 // Mongo driver are both safe to use here.
+//
+// Every match is a Vercel Function invocation, so the public matcher skips
+// what needs neither a CSP nor a redirect (2026-12-02, Hobby plan limits):
+// - /api: JSON endpoints, and none relies on the proxy (they check their own
+//   secrets). /api/track fires on every page view, so it was two invocations.
+// - robots.txt, sitemap.xml, llms.txt: plain files that bots fetch all day.
+// - link prefetches: a CSP only applies to documents, never to the RSC data a
+//   prefetch returns. Next's documented pattern. The one cost: a prefetch of a
+//   path with a redirect rule isn't redirected, so a link *on this site*
+//   pointing at a redirected path shows its 404 on click. Rules are for old
+//   external URLs; fix the link rather than relying on the redirect.
 export const config = {
   matcher: [
-    // Everything except Next's own static output and the files it serves as-is.
-    "/((?!_next/static|_next/image|favicon.ico|images/|animations/).*)",
+    // The panel is matched on its own, with no `missing` exceptions: anyone
+    // can send a prefetch header, and that must never skip the login check.
+    "/admin",
+    "/admin/:path*",
+    {
+      source:
+        "/((?!api/|_next/static|_next/image|favicon.ico|images/|animations/|robots.txt|sitemap.xml|llms.txt).*)",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
   ],
 };
 

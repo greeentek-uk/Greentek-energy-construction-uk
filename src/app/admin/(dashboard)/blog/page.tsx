@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getCurrentBlogPosts } from "@/lib/cms";
 import { deleteBlogPostAction } from "../../_actions/blog";
 import SaveBanner from "../../_components/SaveBanner";

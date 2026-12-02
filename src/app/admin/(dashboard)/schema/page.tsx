@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getAllRoutes } from "@/lib/routes";
 import { getSchemaOverrides, GLOBAL_SCHEMA_PATH } from "@/lib/db/schemaOverrides";
 import SaveBanner from "../../_components/SaveBanner";

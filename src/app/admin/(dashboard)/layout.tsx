@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { logoutAction } from "../_actions/auth";
 import { publishAllAction } from "../_actions/pageContent";
 import { listBlocksWithDirty } from "@/lib/db/pageContent";

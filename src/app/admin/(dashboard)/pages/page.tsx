@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import { getPages } from "@/lib/db/pages";
 import { deletePageAction } from "../../_actions/pages";
 import SaveBanner from "../../_components/SaveBanner";

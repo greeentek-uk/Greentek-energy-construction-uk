@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/_components/AdminLink";
 import BlogForm from "../../../_components/BlogForm";
 import SaveBanner from "../../../_components/SaveBanner";
 import { getAuthors } from "@/lib/db/authors";
