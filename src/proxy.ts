@@ -12,6 +12,7 @@ import { buildCsp } from "@/lib/csp";
 // - /api: JSON endpoints, and none relies on the proxy (they check their own
 //   secrets). /api/track fires on every page view, so it was two invocations.
 // - robots.txt, sitemap.xml, llms.txt: plain files that bots fetch all day.
+// - /_vercel: Vercel Web Analytics' script and its beacon on every page view.
 // - link prefetches: a CSP only applies to documents, never to the RSC data a
 //   prefetch returns. Next's documented pattern. The one cost: a prefetch of a
 //   path with a redirect rule isn't redirected, so a link *on this site*
@@ -25,7 +26,7 @@ export const config = {
     "/admin/:path*",
     {
       source:
-        "/((?!api/|_next/static|_next/image|favicon.ico|images/|animations/|robots.txt|sitemap.xml|llms.txt).*)",
+        "/((?!api/|_vercel/|_next/static|_next/image|favicon.ico|images/|animations/|robots.txt|sitemap.xml|llms.txt).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

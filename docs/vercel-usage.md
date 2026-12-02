@@ -206,9 +206,11 @@ size. Batch changes into fewer deploys where you can.
 ## 6. Vercel dashboard: what to screenshot
 
 The CLI's `vercel usage` and `vercel metrics` need a paid plan, and request
-logs only go back about an hour on Hobby. **Vercel Web Analytics isn't
-installed** on this site (`@vercel/analytics` isn't a dependency), so it has
-no data to show. Visitor analytics come from GA4 and Clarity.
+logs only go back about an hour on Hobby. **Vercel Web Analytics was added
+the same day** (`src/components/site/VercelAnalytics.tsx`; admin page views
+dropped, query strings cut to `utm_*`). It needs switching on in the project's
+Analytics tab, and only has data from the deploy onwards. Hobby includes 50K
+events a month. Before that, visitor analytics came only from GA4 and Clarity.
 
 Screenshot these (last 30 days), ideally once now and once a week after
 deploying:

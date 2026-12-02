@@ -455,7 +455,9 @@ its props are serialised into every page. `Header` passed all of `siteConfig` (1
 matcher skips prefetches, `/api`, robots/sitemap/llms; `/admin` has its own matcher with no
 exceptions (a faked prefetch header must not skip the login). `images.deviceSizes` is
 640/750/828/1080/1440/1920. A hand-built srcSet must use those widths (Vercel 400s others;
-`tests/unit/imageWidths.test.ts`).
+`tests/unit/imageWidths.test.ts`). Vercel Web Analytics (`components/site/VercelAnalytics.tsx`,
+cookieless, same-origin) drops `/admin` views and every query param but `utm_*`; the proxy
+skips `/_vercel/`.
 
 ## Conventions
 

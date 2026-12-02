@@ -16,6 +16,7 @@ import { scriptConsentOf } from "@/lib/headScripts";
 import ConsentProvider from "@/components/site/ConsentProvider";
 import TrackingScripts from "@/components/site/TrackingScripts";
 import AnalyticsProvider from "@/components/site/AnalyticsProvider";
+import VercelAnalytics from "@/components/site/VercelAnalytics";
 import ImageDeliveryProvider from "@/components/site/ImageDeliveryProvider";
 import HeadScripts from "@/components/site/HeadScripts";
 import { GlobalCustomJsonLd } from "@/components/site/PageSchema";
@@ -154,6 +155,7 @@ export default async function RootLayout({
           </ConsentProvider>
         </ImageDeliveryProvider>
         <HeadScripts entries={headScripts.entries} placement="body-end" />
+        <VercelAnalytics />
       </body>
     </html>
   );
